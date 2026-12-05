@@ -321,6 +321,7 @@ button {
   border-radius: 20px;
 }
 
+.work-grid[hidden],
 .work-card[hidden] {
   display: none;
 }
@@ -335,6 +336,7 @@ button {
   padding: 18px 20px 13px;
 }
 
+.faq-cards summary,
 .card-meta h2,
 .card-meta p,
 .card-meta time {
@@ -850,4 +852,38 @@ footer {
   .thought-bubble {
     transition: none;
   }
+}
+
+.faq-cards {
+  max-width: 850px;
+}
+
+.faq-cards details {
+  margin-bottom: 10px;
+  border: 1px solid #e2e0d5;
+  border-radius: 17px;
+  background: #f6f5f0;
+}
+
+.faq-cards summary {
+  padding: 17px 22px;
+  cursor: pointer;
+}
+
+.faq-cards summary::marker {
+  font-size: 0.72em;
+}
+
+.faq-answer {
+  padding: 0 22px 18px;
+}
+
+.faq-answer p {
+  max-width: 66ch;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.faq-answer p + p {
+  margin-top: 12px;
 }
