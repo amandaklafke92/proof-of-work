@@ -87,12 +87,30 @@ const flavourLabThoughts = [
         </nav>
       </header>
 
-      <section aria-label="Selected projects and writing">
-        <div class="filter-tabs" role="group" aria-label="Filter work">
+      <section aria-label="Portfolio and FAQs">
+        <div class="filter-tabs" role="group" aria-label="Choose a section">
           <button type="button" data-filter="all" aria-pressed="true">All</button>
           <button type="button" data-filter="project" aria-pressed="false">Projects</button>
           <button type="button" data-filter="writing" aria-pressed="false">Writing</button>
+          <button type="button" data-filter="faq" aria-pressed="false">FAQs</button>
         </div>
+
+        <section class="faq-cards" hidden aria-label="Frequently asked questions">
+          <details open>
+            <summary>Do you have U.S. working rights?</summary>
+            <div class="faq-answer">
+              <p>Sadly, no. But I’m an Australian citizen with a bachelor’s degree, so if offered a role that matches my qualifications, I would be eligible for an <a href="https://www.dol.gov/agencies/whd/fact-sheets/62y-e3-program-requirements">E-3 visa</a>.</p>
+              <p>I know visa applications have a reputation for being a lot of work, but from my research this one seems relatively straightforward. If we get to that point, I’m happy to share everything I’ve learned to make it easier for both of us.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Where are you based, and are you open to relocating?</summary>
+            <div class="faq-answer">
+              <p>I live in Sydney, Australia, and yes, I’d actually love to relocate! San Francisco, CA and Austin, TX are my first picks, but for the right role I’m open to moving wherever you need me.</p>
+              <p>I’ll be in the U.S. from 15 January to 20 March 2027 specifically to look for work. If you have a role in mind, I’d love to meet while I’m there and hear more about it!</p>
+            </div>
+          </details>
+        </section>
 
         <div class="work-grid" aria-live="polite">
           {projects.map((project) => (
@@ -296,6 +314,8 @@ const flavourLabThoughts = [
     <script>
       const filters = [...document.querySelectorAll('[data-filter]')];
       const cards = [...document.querySelectorAll('[data-kind]')];
+      const faqCards = document.querySelector('.faq-cards');
+      const workGrid = document.querySelector('.work-grid');
       const emptyState = document.querySelector('[data-empty-state]');
 
       filters.forEach((filter) => {
@@ -304,6 +324,11 @@ const flavourLabThoughts = [
           filters.forEach((button) => {
             button.setAttribute('aria-pressed', String(button === filter));
           });
+
+          const showFaq = selected === 'faq';
+          faqCards.hidden = !showFaq;
+          workGrid.hidden = showFaq;
+          if (showFaq) return;
 
           let visibleCount = 0;
           cards.forEach((card) => {
